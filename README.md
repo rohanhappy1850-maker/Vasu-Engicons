@@ -9,6 +9,7 @@ Established **2002** · CMD & CEO: **Kaushal Kishor Singh** · Director: **Sanju
 - `css/style.css` — design system, layout, animations, responsive styles
 - `js/main.js` — mobile menu, scroll reveal, counters, active nav, enquiry form
 - `assets/plotting-plan.png` — plotted layout image used in the Project section
+- `assets/hero-bg.mp4` / `assets/hero-poster.jpg` — hero background video and its poster
 
 ## Contact details used on the site
 

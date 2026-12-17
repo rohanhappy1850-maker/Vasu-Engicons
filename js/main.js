@@ -6,6 +6,13 @@
 
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Hero background video ---------- */
+  var heroVideo = document.querySelector('.hero-video video');
+  if (heroVideo && prefersReduced) {
+    heroVideo.pause();
+    heroVideo.removeAttribute('autoplay');
+  }
+
   /* ---------- Sticky header shadow ---------- */
   var header = document.getElementById('siteHeader');
   function onScroll() {
