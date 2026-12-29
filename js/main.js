@@ -181,6 +181,36 @@
     });
   }
 
+  /* ---------- Copy UPI ID ---------- */
+  var copyUpi = document.getElementById('copyUpi');
+  if (copyUpi) {
+    copyUpi.addEventListener('click', function () {
+      var upi = copyUpi.getAttribute('data-upi') || '';
+      var done = function () {
+        copyUpi.textContent = 'Copied!';
+        copyUpi.classList.add('copied');
+        window.setTimeout(function () {
+          copyUpi.textContent = 'Copy UPI ID';
+          copyUpi.classList.remove('copied');
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upi).then(done, done);
+      } else {
+        var tmp = document.createElement('textarea');
+        tmp.value = upi;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'absolute';
+        tmp.style.left = '-9999px';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+        document.body.removeChild(tmp);
+        done();
+      }
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
