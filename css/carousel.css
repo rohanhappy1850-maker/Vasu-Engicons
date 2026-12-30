@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Curved Lens carousel design
+   A photo carousel seen through a curved lens. Edit this file to restyle it.
+   Behaviour / content lives in js/carousel.js
+   ========================================================================== */
+
+.lens {
+  position: relative;
+  height: clamp(520px, 72vh, 680px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--navy);
+  isolation: isolate;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lens:focus-visible {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* ---- canvas ---- */
+.lens-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.lens-canvas:active { cursor: grabbing; }
+
+.lens-fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vw, 360px);
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 14px;
+  max-width: none;
+}
+.lens-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- atmosphere ---- */
+.lens-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(50% 40% at 50% 46%, rgba(201, 162, 75, .10), transparent 70%);
+  pointer-events: none;
+}
+.lens-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- top line ---- */
+.lens-top {
+  position: absolute;
+  left: clamp(20px, 4vw, 48px);
+  right: clamp(20px, 4vw, 48px);
+  top: clamp(18px, 3.4vw, 36px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: .62;
+  pointer-events: none;
+}
+.lens-top b { font-weight: 500; letter-spacing: .14em; }
+
+/* ---- copy ---- */
+.lens-copy {
+  position: absolute;
+  left: clamp(20px, 4vw, 48px);
+  bottom: clamp(22px, 4vw, 44px);
+  max-width: min(560px, 70%);
+  color: currentColor;
+  pointer-events: none;
+}
+.lens-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  opacity: .55;
+  margin-bottom: 10px;
+}
+.lens-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3.6vw, 48px);
+  line-height: .98;
+  letter-spacing: -.01em;
+  margin: 0;
+  color: inherit;
+  display: block;
+}
+.lens-ch {
+  display: inline-block;
+  transform: translateY(105%) rotate(6deg);
+  opacity: 0;
+  transition: transform .9s cubic-bezier(.2, .9, .1, 1), opacity .6s ease;
+}
+.lens-line { display: block; overflow: hidden; padding-bottom: .06em; }
+.lens-in .lens-ch { transform: none; opacity: 1; }
+.lens-cap {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .7s ease .25s, transform .7s cubic-bezier(.2, .9, .1, 1) .25s;
+  max-width: 34ch;
+}
+.lens-in .lens-cap { opacity: .66; transform: none; }
+
+/* ---- controls ---- */
+.lens-ctl {
+  position: absolute;
+  right: clamp(20px, 4vw, 48px);
+  bottom: clamp(22px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  color: currentColor;
+}
+.lens-count {
+  font-size: 12px;
+  letter-spacing: .18em;
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+}
+.lens-count i { font-style: normal; opacity: .45; }
+.lens-bar {
+  width: 132px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(10, 30, 51, .16);
+  overflow: hidden;
+}
+.lens-bar > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transition: transform .7s cubic-bezier(.2, .9, .1, 1);
+}
+.lens-btns { display: flex; gap: 10px; }
+.lens-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, .86));
+  border: 1px solid rgba(10, 30, 51, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 12px 26px -14px rgba(10, 30, 51, .35);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background .3s ease, border-color .3s ease, color .3s ease;
+}
+.lens-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.lens-btn:active { transform: scale(.94); }
+.lens-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.lens-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lens-btn-sm { width: 38px; height: 38px; align-self: center; }
+.lens-btn .icon-play { display: none; }
+.lens-btn.is-paused .icon-pause { display: none; }
+.lens-btn.is-paused .icon-play { display: block; fill: currentColor; stroke: none; }
+
+/* ---- responsive ---- */
+@media (max-width: 640px) {
+  .lens-copy { max-width: calc(100% - 40px); bottom: 96px; }
+  .lens-ctl {
+    flex-direction: row;
+    align-items: center;
+    left: 20px;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lens-bar { width: 96px; }
+  .lens-count { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-ch, .lens-cap, .lens-bar > span, .lens-btn { transition: opacity .2s ease; }
+  .lens-ch { transform: none; }
+  .lens-cap { transform: none; }
+}

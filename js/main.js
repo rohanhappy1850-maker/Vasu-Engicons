@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Vasu Engicons Private Limited — site behaviour
+﻿/* ==========================================================================
+   Vasu Engicons Private Limited â€” site behaviour
    ========================================================================== */
 (function () {
   'use strict';
@@ -141,7 +141,7 @@
     sections.forEach(function (section) { spy.observe(section); });
   }
 
-  /* ---------- Enquiry form → WhatsApp ---------- */
+  /* ---------- Enquiry form â†’ WhatsApp ---------- */
   var form = document.getElementById('enquiryForm');
   var note = document.getElementById('formNote');
   var defaultNote = note ? note.innerHTML : '';
@@ -170,7 +170,7 @@
 
       if (note) {
         note.classList.add('success');
-        note.textContent = 'Opening WhatsApp with your message…';
+        note.textContent = 'Opening WhatsApp with your messageâ€¦';
         window.setTimeout(function () {
           note.classList.remove('success');
           note.innerHTML = defaultNote;
@@ -180,6 +180,8 @@
       form.reset();
     });
   }
+
+
 
   /* ---------- Copy UPI ID ---------- */
   var copyUpi = document.getElementById('copyUpi');
@@ -215,3 +217,4 @@
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
+
